@@ -152,6 +152,8 @@
                     .data('widget-id', widgetId)
                     .on('submit', function (event) {
                         if (parentForm.data('prevent-submit')) {
+                            // A token spent on a submit that failed validation never fires the callback again
+                            grecaptcha.reset(widgetId);
                             grecaptcha.execute(widgetId);
                             event.preventDefault();
                             event.stopImmediatePropagation();
