@@ -3,7 +3,7 @@
 
     $(document).on('breeze:load', () => { setTimeout(() => {
         $('.sidebar-main').a11y('skippable', {
-            id: 'skip-product-list',
+            id: 'product-list-start',
             label: $t('Skip to product list'),
             destination: '.column.main',
         });
