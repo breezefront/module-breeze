@@ -172,7 +172,6 @@
 
             if (this.options.addToCartButton && this.getAddToCartButton().length) {
                 this.getAddToCartButton().click();
-                this.getAddToCartButton().get(0).click();
                 this.closePopup();
             }
         },
@@ -194,7 +193,6 @@
             ) {
                 $(this.options.inputQty).val(this.tierOptions.qty);
                 this.getAddToCartButton().click();
-                this.getAddToCartButton().get(0).click();
                 this.closePopup();
             }
         },
