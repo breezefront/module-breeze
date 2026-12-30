@@ -3,13 +3,15 @@
 
     $.widget('abstractConfigurableUpdater', {
         create: function () {
-            this.productOptions = {};
-
-            this.cartSubscription = $.customerData.get('cart').subscribe(function (updateCartData) {
-                if (this.setProductOptions(updateCartData)) {
+            var update = function (cartData) {
+                if (this.setProductOptions(cartData)) {
                     this.updateOptions();
                 }
-            }.bind(this));
+            }.bind(this);
+
+            this.productOptions = {};
+            this.cartSubscription = $.customerData.get('cart').subscribe(update);
+            update($.customerData.get('cart')()); // widget may be initialized before this script is loaded
 
             $('#product_addtocart_form').on(this.eventName, function () {
                 this.setProductOptions($.customerData.get('cart')());
@@ -81,7 +83,8 @@
         updateOptions: function () {
             var configurableWidget = $('#product_addtocart_form').data('mageConfigurable');
 
-            if (!configurableWidget) {
+            // settings are empty until price-box is ready, 'configurable.initialized' will follow
+            if (!configurableWidget?.options.settings) {
                 return;
             }
 
