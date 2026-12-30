@@ -8,9 +8,11 @@ class DomDocument
     {
         $html = $this->escapeHtmlEntities($html);
 
-        // https://php.watch/versions/8.2/mbstring-qprint-base64-uuencode-html-entities-deprecated#html
-        $html = htmlentities($html);
-        $html = htmlspecialchars_decode($html);
+        // BOM makes libxml read html as UTF-8. Do not use htmlentities() for this:
+        // entities are not decoded inside <script>, <style>, and comments.
+        // Invalid bytes are replaced, because older libxml versions switch
+        // the rest of the page to latin1 when they see one.
+        $html = "\u{FEFF}" . mb_scrub(preg_replace('/^(?:\xEF\xBB\xBF)+/', '', $html), 'UTF-8');
 
         libxml_use_internal_errors(true);
         $document = new \DOMDocument();
