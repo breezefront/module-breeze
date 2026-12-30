@@ -7,6 +7,7 @@ use Magento\Framework\App\Area;
 class Bundle
 {
     public function __construct(
+        private \Magento\Framework\App\AreaList $areaList,
         private \Magento\Framework\App\State $appState,
         private \Magento\Framework\Event\ManagerInterface $eventManager,
         private \Magento\Framework\View\DesignInterfaceFactory $designFactory,
@@ -37,6 +38,8 @@ class Bundle
         if ($areaCode !== Area::AREA_FRONTEND) {
             return $result;
         }
+
+        $this->areaList->getArea(Area::AREA_FRONTEND)->load(Area::PART_CONFIG);
 
         $theme = $this->themeProvider->getThemeByFullPath($areaCode . '/' . $themePath);
 
