@@ -1,9 +1,38 @@
 (function () {
     'use strict';
 
-    var prefilters = [];
+    var prefilters = [],
+        reads = Promise.resolve(),
+        writes = Promise.resolve();
 
     $.active = 0;
+
+    /**
+     * Parallel requests of a new guest start separate sessions and may lose the cart.
+     * Wait in line until the first POST sets private_content_version.
+     *
+     * @param {Object} params
+     * @return {Promise}
+     */
+    async function fetchWithSession(params) {
+        var request;
+
+        if ($.cookies.get('private_content_version') ||
+            new URL(params.url, location.href).origin !== location.origin
+        ) {
+            return fetch(params.url, params);
+        }
+
+        if (params.method === 'get') {
+            request = writes.then(() => fetch(params.url, params));
+            reads = Promise.allSettled([reads, request]);
+        } else {
+            request = Promise.all([reads, writes]).then(() => fetch(params.url, params));
+            writes = request.catch(_.noop);
+        }
+
+        return request;
+    }
 
     /**
      * @param {Object} jqXHR
@@ -261,7 +290,7 @@
         $.active++;
 
         // eslint-disable-next-line one-var, vars-on-top
-        var result = fetch(params.url, params)
+        var result = fetchWithSession(params)
             .then(async function (response) {
                 var error,
                     jqXHR = await emulateJqXHR(response, params),

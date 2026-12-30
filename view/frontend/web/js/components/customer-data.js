@@ -55,6 +55,32 @@
         });
     }
 
+    /**
+     * @return {Boolean}
+     */
+    function isNewGuest() {
+        return !parseInt(options.isLoggedIn, 10) &&
+            // set by the first POST
+            !$.cookies.get('private_content_version') &&
+            // cart restored from email link
+            !window.checkoutConfig?.quoteItemData?.length &&
+            // data saved on previous pages
+            !_.without(storage.keys(), 'mage-cache-timeout').length;
+    }
+
+    /**
+     * New cookie must list all sections, or the missing ones will never be loaded.
+     *
+     * @return {Object}
+     */
+    function getSectionDataIds() {
+        var sectionDataIds = $.cookies.getJson('section_data_ids') || {};
+
+        return _.isEmpty(sectionDataIds) ?
+            Object.fromEntries($.sections.getSectionNames().map(name => [name, 0])) :
+            sectionDataIds;
+    }
+
     ko.extenders.disposableCustomerData = function (target, sectionName) {
         var sectionDataIds, newSectionDataIds = {};
 
@@ -114,7 +140,8 @@
 
             // magento bugfix for deprecated/removed cookie
             if (options.expirableSectionNames &&
-                _.isEmpty($.cookies.getJson('section_data_ids') || {})
+                _.isEmpty($.cookies.getJson('section_data_ids') || {}) &&
+                !isNewGuest()
             ) {
                 return this.reload([], true);
             }
@@ -207,7 +234,7 @@
                 data: params,
                 accept: 'json'
             }).then(async function (data) {
-                var sectionDataIds = $.cookies.getJson('section_data_ids') || {};
+                var sectionDataIds = getSectionDataIds();
 
                 await $.breezemap.uiRegistry.promise('messages');
 
@@ -235,7 +262,7 @@
          * @param {Array} sections
          */
         invalidate: function (sections) {
-            var sectionDataIds = $.cookies.getJson('section_data_ids') || {};
+            var sectionDataIds = getSectionDataIds();
 
             sections = _.contains(sections, '*') ?
                 $.sections.getSectionNames() : sections;
