@@ -23,8 +23,23 @@
         }
 
         setTimeout(() => {
+            var observer,
+                revealed = false;
+
             $.async(loadRules.onReveal.join(','), (el) => {
-                $.onReveal(el, () => processMatchedLoadRule(loadRules, alias, callback), {
+                if (revealed) {
+                    return;
+                }
+
+                if (observer) {
+                    return observer.observe(el);
+                }
+
+                observer = $.onReveal(el, () => {
+                    revealed = true;
+                    observer.disconnect();
+                    processMatchedLoadRule(loadRules, alias, callback);
+                }, {
                     rootMargin: '120px',
                 });
             });
@@ -86,33 +101,26 @@
     });
 
     $.breezemap.loadComponent = function (alias, respectLoadRules) {
-        var result = promises[alias],
-            useMemo = true;
+        var loadRules = $.breeze.jsconfig[alias]?.load || {},
+            useLoadRules = respectLoadRules && !_.isEmpty(_.pick(loadRules, 'onReveal', 'onEvent', 'onDom')),
+            // Keep rule-based promise separately, so it will not block direct calls that must load immediately
+            key = useLoadRules ? `${alias}|rules` : alias,
+            result = promises[alias] || promises[key];
 
         if (!result) {
-            result = new Promise(resolve => {
+            result = promises[key] = new Promise(resolve => {
                 var callback = () => require([alias], () => {
-                        resolve($.breezemap.__get(alias));
-                    }),
-                    loadRules = $.breeze.jsconfig[alias]?.load || {},
-                    hasLoadRules = !_.isEmpty(_.pick(loadRules, 'onReveal', 'onEvent', 'onDom'));
+                    resolve($.breezemap.__get(alias));
+                });
 
-                if (hasLoadRules && respectLoadRules) {
-                    useMemo = false;
-                }
-
-                if (loadRules.onInteraction && (!hasLoadRules || !respectLoadRules)) {
-                    $.lazy(callback);
-                } else if (hasLoadRules && respectLoadRules) {
+                if (useLoadRules) {
                     processLoadRules(loadRules, alias, callback);
+                } else if (loadRules.onInteraction) {
+                    $.lazy(callback);
                 } else {
                     callback();
                 }
             });
-
-            if (useMemo) {
-                promises[alias] = result;
-            }
         }
 
         return result;
