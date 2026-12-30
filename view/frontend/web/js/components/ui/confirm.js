@@ -12,13 +12,13 @@ define(['Magento_Ui/js/modal/modal'], (modal) => {
                 cancel: function () {}
             },
             buttons: [{
-                text: $.__('Cancel'),
+                text: $t('Cancel'),
                 class: 'action-secondary action-dismiss',
                 click: function (event) {
                     this.closeModal(event);
                 }
             }, {
-                text: $.__('OK'),
+                text: $t('OK'),
                 class: 'action-primary action-accept',
                 click: function (event) {
                     this.closeModal(event, true);

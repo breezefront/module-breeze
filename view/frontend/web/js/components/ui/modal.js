@@ -34,9 +34,9 @@
             responsiveClass: 'modal-slide',
             trigger: '',
             modalLeftMargin: 45,
-            closeText: $.__('Close'),
+            closeText: $t('Close'),
             buttons: [{
-                text: $.__('Ok'),
+                text: $t('Ok'),
                 class: '',
                 attr: {},
                 click: function (event) {

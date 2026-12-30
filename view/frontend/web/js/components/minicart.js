@@ -365,7 +365,7 @@
                     qty: '.cart-item-qty',
                     button: '.update-cart-item'
                 },
-                confirmMessage: $.__('Are you sure you would like to remove this item from the shopping cart?')
+                confirmMessage: $t('Are you sure you would like to remove this item from the shopping cart?')
             };
         },
 

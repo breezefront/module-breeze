@@ -35,7 +35,7 @@
             if (this.options.skippable !== false) {
                 this.element.a11y('skippable', {
                     id: 'slider-' + this.uuid + '-end',
-                    label: $.__('Skip carousel')
+                    label: $t('Skip carousel')
                 });
             }
 
@@ -103,11 +103,11 @@
             if (this.options.arrows && !this.element.find('.slick-next').length) {
                 this.element.prepend(arrowTpl({
                     css: 'slick-prev',
-                    label: $.__('Previous')
+                    label: $t('Previous')
                 }));
                 this.element.append(arrowTpl({
                     css: 'slick-next',
-                    label: $.__('Next')
+                    label: $t('Next')
                 }));
             }
 

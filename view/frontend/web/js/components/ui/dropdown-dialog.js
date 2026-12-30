@@ -14,7 +14,7 @@
             defaultButtons: [
                 {
                     class: 'action close',
-                    text: $.__('Close'),
+                    text: $t('Close'),
                     click: function () {
                         $(this).dropdownDialog('close');
                     }

@@ -65,7 +65,7 @@
             function (value) {
                 return value !== undefined;
             },
-            $.__('Please select one of each of the ratings above.')
+            $t('Please select one of each of the ratings above.')
         );
 
         $(data.el).validator({

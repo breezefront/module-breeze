@@ -3,8 +3,8 @@
 
     $.breezemap['Magento_Theme/js/model/breadcrumb-list'] = [{
         name: 'home',
-        label: $.__('Home'),
-        title: $.__('Go to Home Page'),
+        label: $t('Home'),
+        title: $t('Go to Home Page'),
         link: window.BASE_URL || ''
     }];
 

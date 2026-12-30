@@ -20,7 +20,7 @@ define(['Magento_Ui/js/lib/validation/validator'], function () {
 
             return true;
         },
-        $.__('Please enter valid email addresses, separated by commas. For example, johndoe@domain.com, johnsmith@domain.com.') //eslint-disable-line max-len
+        $t('Please enter valid email addresses, separated by commas. For example, johndoe@domain.com, johnsmith@domain.com.') //eslint-disable-line max-len
     );
 
     $.validator.addMethod(
@@ -32,7 +32,7 @@ define(['Magento_Ui/js/lib/validation/validator'], function () {
 
             return true;
         },
-        $.__('The password can\'t be the same as the email address. Create a new password and try again.')
+        $t('The password can\'t be the same as the email address. Create a new password and try again.')
     );
 
     $.validator.addMethod(
@@ -44,7 +44,7 @@ define(['Magento_Ui/js/lib/validation/validator'], function () {
                 result = value.length >= passwordMinLength;
 
             if (result === false) {
-                this.passwordErrorMessage = $.__('Minimum length of this field must be equal or greater than %1 symbols. Leading and trailing spaces will be ignored.').replace('%1', passwordMinLength); //eslint-disable-line max-len
+                this.passwordErrorMessage = $t('Minimum length of this field must be equal or greater than %1 symbols. Leading and trailing spaces will be ignored.').replace('%1', passwordMinLength); //eslint-disable-line max-len
 
                 return result;
             }
@@ -67,7 +67,7 @@ define(['Magento_Ui/js/lib/validation/validator'], function () {
 
             if (counter < passwordMinCharacterSets) {
                 result = false;
-                this.passwordErrorMessage = $.__('Minimum of different classes of characters in password is %1. Classes of characters: Lower Case, Upper Case, Digits, Special Characters.').replace('%1', passwordMinCharacterSets); //eslint-disable-line max-len
+                this.passwordErrorMessage = $t('Minimum of different classes of characters in password is %1. Classes of characters: Lower Case, Upper Case, Digits, Special Characters.').replace('%1', passwordMinCharacterSets); //eslint-disable-line max-len
             }
 
             return result;

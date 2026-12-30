@@ -41,7 +41,7 @@
             }
 
             if (this.fullname !== undefined && this.websiteName !== undefined) {
-                this.notificationText($.__('You are connected as <strong>%1</strong> on %2')
+                this.notificationText($t('You are connected as <strong>%1</strong> on %2')
                     .replace('%1', _.escape(this.fullname))
                     .replace('%2', _.escape(this.websiteName)));
             }

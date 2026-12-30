@@ -16,7 +16,7 @@ define(['Magento_Ui/js/lib/validation/validator'], function () {
             result = qty > 0;
 
             if (result === false) {
-                this.itemQtyErrorMessage = $.__('Please enter a quantity greater than 0.');//eslint-disable-line max-len
+                this.itemQtyErrorMessage = $t('Please enter a quantity greater than 0.');//eslint-disable-line max-len
 
                 return result;
             }
@@ -24,7 +24,7 @@ define(['Magento_Ui/js/lib/validation/validator'], function () {
             result = isMinAllowedValid;
 
             if (result === false) {
-                this.itemQtyErrorMessage = $.__('The fewest you may purchase is %1.').replace('%1', settings.minAllowed);//eslint-disable-line max-len
+                this.itemQtyErrorMessage = $t('The fewest you may purchase is %1.').replace('%1', settings.minAllowed);//eslint-disable-line max-len
 
                 return result;
             }
@@ -32,7 +32,7 @@ define(['Magento_Ui/js/lib/validation/validator'], function () {
             result = isMaxAllowedValid;
 
             if (result === false) {
-                this.itemQtyErrorMessage = $.__('The maximum you may purchase is %1.').replace('%1', settings.maxAllowed);//eslint-disable-line max-len
+                this.itemQtyErrorMessage = $t('The maximum you may purchase is %1.').replace('%1', settings.maxAllowed);//eslint-disable-line max-len
 
                 return result;
             }
@@ -40,7 +40,7 @@ define(['Magento_Ui/js/lib/validation/validator'], function () {
             result = isQtyIncrementsValid;
 
             if (result === false) {
-                this.itemQtyErrorMessage = $.__('You can buy this product only in quantities of %1 at a time.').replace('%1', settings.qtyIncrements);//eslint-disable-line max-len
+                this.itemQtyErrorMessage = $t('You can buy this product only in quantities of %1 at a time.').replace('%1', settings.qtyIncrements);//eslint-disable-line max-len
 
                 return result;
             }

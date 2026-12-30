@@ -4,12 +4,12 @@ define(['Magento_Ui/js/modal/confirm'], () => {
     $.widget('mage.alert', 'confirm', {
         options: {
             modalClass: 'alert',
-            title: $.__('Attention'),
+            title: $t('Attention'),
             actions: {
                 always: function () {}
             },
             buttons: [{
-                text: $.__('OK'),
+                text: $t('OK'),
                 class: 'action-primary action-accept',
                 click: function () {
                     this.closeModal(true);

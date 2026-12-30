@@ -4,7 +4,7 @@
     $.widget('address', {
         component: 'address',
         options: {
-            deleteConfirmMessage: $.__('Are you sure you want to delete this address?')
+            deleteConfirmMessage: $t('Are you sure you want to delete this address?')
         },
 
         _create: function () {

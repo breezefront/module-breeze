@@ -62,7 +62,7 @@
                 $.lazy(() => {
                     this.gallery.a11y('skippable', {
                         id: 'gallery-' + this.uuid + '-end',
-                        label: $.__('Skip gallery')
+                        label: $t('Skip gallery')
                     });
                 });
             }

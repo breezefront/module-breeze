@@ -24,12 +24,12 @@
 
                 if (welcomeElems.length) {
                     $(welcomeElems).each(function () {
-                        var html = $.__('Welcome, %1!').replace('%1', persistent().fullname);
+                        var html = $t('Welcome, %1!').replace('%1', persistent().fullname);
 
                         $(this).attr('data-bind', html);
                         $(this).html(html);
                     });
-                    $(welcomeElems).append(' <span><a ' + window.notYouLink + '>' + $.__('Not you?') + '</a>');
+                    $(welcomeElems).append(' <span><a ' + window.notYouLink + '>' + $t('Not you?') + '</a>');
                 }
             }
         }
